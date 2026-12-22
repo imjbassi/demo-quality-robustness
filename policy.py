@@ -95,8 +95,8 @@ def eval_closed_loop(policy, n_episodes=200, seed=12345):
 
 @torch.no_grad()
 def eval_wrong_side_rate(policy, n_episodes=200, seed=12345):
-    """Diagnostic: fraction of failed episodes where the policy pushed the
-    block FARTHER from the goal than it started. This is the signature
+    """Diagnostic: fraction of all evaluation episodes that failed with the
+    block pushed FARTHER from the goal than it started. This is the signature
     compounding-error failure -- approaching from the wrong side."""
     env = Push2DVec(n_episodes, seed=seed)
     obs = env.reset()
